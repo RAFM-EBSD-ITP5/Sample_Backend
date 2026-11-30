@@ -24,10 +24,10 @@ app.add_middleware(
 
 @app.post("/img_inbox")
 #should be either .tif/.png
-async def recv_img(file: UploadFile = File(...)):
-    data = await file.read()
-    #image = cv.imdecode(np.frombuffer(data, np.uint8), cv.IMREAD_GRAYSCALE) #decode image from tiff/png to 8bit binary arr
-    image = data # potentially skip decode step if already decoded?
+async def recv_img(imageofdf: UploadFile = File(...)):
+    data = await imageofdf.read()
+    image = cv.imdecode(np.frombuffer(data, np.uint8), cv.IMREAD_GRAYSCALE) #decode image from tiff/png to 8bit binary arr
+    # image = data # potentially skip decode step if already decoded?
     """
     if image is None:
         raise HTTPException(400, "Could not decode image (expected .tif or .png)") # send http error if image cannot be decoded
