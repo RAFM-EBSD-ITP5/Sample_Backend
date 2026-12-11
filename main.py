@@ -34,8 +34,10 @@ async def recv_img(imageofdf: UploadFile = File(...)):
         raise HTTPException(400, "Could not decode image (expected .tif or .png)") # send http error if image cannot be decoded
     active_img = make_green(image) #makes image green pixels only
     ok, buffer = cv.imencode(".png", active_img) #encodes binary array (buffer) as image
+    """
     if not ok:
         raise HTTPException(500, "Failed to encode processed image.")
+    """
     inp_img_base64 = base64.b64encode(buffer).decode("utf-8") # convert image binary array into base64 for json response
     img_props = _file_to_b64("img_properties.txt") # converts file property csv into base64 for json response
     im_pm_df = _file_to_b64("im_pm_df.png")
